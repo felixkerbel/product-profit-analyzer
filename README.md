@@ -1,29 +1,77 @@
 # Product Profit Analyzer
 
-A beginner Python project for analyzing product sales and costs from CSV data.
+A beginner Python project for analyzing fictional product sales and costs from CSV data.
 
-> **Project status:** Learning project setup. The analysis code and tests have not been implemented yet. This repository is a public work in progress.
+> **Status:** Project setup is complete. The analysis code, sample CSV, and tests are the next steps. This status will be updated as the project develops.
 
-## Goal
+## What this project will do
 
-Build a command-line tool that reads product data and calculates:
+Build a command-line tool that reads a CSV file and calculates revenue, variable costs, contribution margin, and operating profit for each product. It will validate input data and report errors clearly.
 
-- Revenue
-- Variable costs
-- Contribution margin
-- Operating profit
+## Step-by-step: what to do next
 
-The aim is to make the calculations clear, validate the input data, and present results in a useful format.
+### 1. Set up your local working copy
 
-## Planned workflow
+Open VS Code, choose **Terminal → New Terminal**, and run:
 
-1. Load product rows from a CSV file.
-2. Check that required values are present and valid.
-3. Calculate the financial metrics for each product.
-4. Summarize the results and handle invalid input clearly.
-5. Add automated tests and document how to run the tool.
+```powershell
+Set-Location 'C:\chat gpt felix\Studium'
+git clone https://github.com/felixkerbel/product-profit-analyzer.git
+Set-Location .\product-profit-analyzer
+Copy-Item 'C:\chat gpt felix\Studium\Product Profit Analyzer - Lernstart\analyzer.py' .\analyzer.py
+git status
+```
 
-These are planned features. They will be added as the project is built.
+You should see `analyzer.py` as an untracked file. Open this folder in VS Code with **File → Open Folder**. Write and save your own code in this copy.
+
+### 2. Make the first calculation
+
+Before coding, calculate Product A by hand:
+
+| Input | Value |
+| --- | ---: |
+| Units sold | 900 |
+| Selling price per unit | €95 |
+| Variable cost per unit | €61 |
+
+Expected results: revenue **€85,500**, variable costs **€54,900**, and contribution margin **€30,600**.
+
+In `analyzer.py`, create variables for the inputs, calculate those three results, and print each result with a clear label. Run it:
+
+```powershell
+python analyzer.py
+```
+
+Compare your output with the expected results above. If Python is not found, install Python from its official website and reopen the terminal.
+
+### 3. Save your first working version
+
+Inspect what will be committed, then save and publish your own code:
+
+```powershell
+git status
+git add analyzer.py
+git diff --staged
+git commit -m "Calculate revenue and contribution margin"
+git push
+```
+
+A commit is a named snapshot of your work. The commit message says what changed. After `git push`, open this repository on GitHub and confirm the file and commit appear.
+
+### 4. Build the project in small milestones
+
+Do one milestone at a time. Run your program, check the result, then commit that change.
+
+1. Add a fictional `products.csv` with a header and a few product rows.
+2. Read the CSV in Python and display its rows.
+3. Calculate revenue, variable costs, and contribution margin for every row.
+4. Put related calculations into clearly named functions.
+5. Validate missing, non-numeric, zero, and negative values. Show useful error messages.
+6. Calculate operating profit when the required fixed-cost input is defined and explained.
+7. Add automated tests for normal and invalid inputs.
+8. Update this README with the real run command, a small fictional example, and the features that now work.
+
+For each milestone, use `git status`, `git add <files>`, `git diff --staged`, `git commit -m "Describe the change"`, and `git push`. Never commit until you have reviewed the staged changes.
 
 ## Example calculation
 
@@ -35,18 +83,19 @@ For 900 units sold at €95 each, with variable costs of €61 per unit:
 | Variable costs | 900 × €61 | €54,900 |
 | Contribution margin | €85,500 − €54,900 | €30,600 |
 
-## Learning goals
+These figures are an example for learning, not real company data.
 
-- Python variables, functions, conditionals, and exceptions
-- Reading and validating CSV files
-- Financial calculations and clear output
-- Writing automated tests
-- Using Git commits to document development progress
+## What will be public
 
-## Run
+This repository is public. Anyone can view and download its tracked files and see its commit history. The finished project can include your Python source code, fictional sample CSV, tests, and this README with setup, usage, example output, and known limitations. Your GitHub profile can then link recruiters to the work.
 
-Instructions and usage examples will be added after the first working version is implemented.
+Do not publish passwords, access tokens, private notes, personal data, real customer or employer data, or files you do not have permission to share. Check `git status` and `git diff --staged` before every commit. Do not claim features work until you have implemented and checked them.
 
-## Project notes
+## Progress
 
-This project is being built step by step as a learning exercise. The calculations, implementation, tests, and future documentation will be developed and committed as the project progresses.
+- [x] Public repository and initial README created
+- [ ] Clone the repository and add your starter `analyzer.py`
+- [ ] Implement and check the first calculation
+- [ ] Read a fictional CSV and calculate metrics
+- [ ] Add validation and automated tests
+- [ ] Document verified usage and final project limitations
