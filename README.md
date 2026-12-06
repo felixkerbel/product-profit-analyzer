@@ -1,32 +1,33 @@
 # Product Profit Analyzer
 
-A beginner Python project for analyzing fictional product sales and costs from CSV data.
+A Python command-line application for analyzing product sales and costs from structured CSV data.
 
-> **Status:** Project setup is complete. The analysis code, sample CSV, and tests are the next steps. This status will be updated as the project develops.
+**Status:** In development. The repository currently contains this project specification and build guide. The analysis implementation, sample dataset, and automated tests are still to be added.
 
-## What this project will do
+## Scope
 
-Build a command-line tool that reads a CSV file and calculates revenue, variable costs, contribution margin, and operating profit for each product. It will validate input data and report errors clearly.
+The planned application will read product records and calculate revenue, variable costs, contribution margin, and operating profit. It will validate input data and report actionable errors.
 
-## Step-by-step: what to do next
+Operating profit will only be reported when fixed costs are supplied and their treatment is documented.
 
-### 1. Set up your local working copy
+## Build guide
 
-Open VS Code, choose **Terminal → New Terminal**, and run:
+Work through the milestones in order. Implement and verify each part yourself, then record it in Git.
+
+### 1. Set up a local copy
+
+In VS Code, open **Terminal → New Terminal** and run:
 
 ```powershell
-Set-Location 'C:\chat gpt felix\Studium'
 git clone https://github.com/felixkerbel/product-profit-analyzer.git
 Set-Location .\product-profit-analyzer
-Copy-Item 'C:\chat gpt felix\Studium\Product Profit Analyzer - Lernstart\analyzer.py' .\analyzer.py
-git status
 ```
 
-You should see `analyzer.py` as an untracked file. Open this folder in VS Code with **File → Open Folder**. Write and save your own code in this copy.
+Open the cloned folder in VS Code with **File → Open Folder**. Create a file named `analyzer.py` in the project folder. Save your work there.
 
-### 2. Make the first calculation
+### 2. Implement the initial calculation
 
-Before coding, calculate Product A by hand:
+Start with these fictional inputs:
 
 | Input | Value |
 | --- | ---: |
@@ -34,19 +35,17 @@ Before coding, calculate Product A by hand:
 | Selling price per unit | €95 |
 | Variable cost per unit | €61 |
 
-Expected results: revenue **€85,500**, variable costs **€54,900**, and contribution margin **€30,600**.
-
-In `analyzer.py`, create variables for the inputs, calculate those three results, and print each result with a clear label. Run it:
+Calculate and print revenue (**€85,500**), variable costs (**€54,900**), and contribution margin (**€30,600**). Keep each output clearly labeled. Run the program:
 
 ```powershell
 python analyzer.py
 ```
 
-Compare your output with the expected results above. If Python is not found, install Python from its official website and reopen the terminal.
+Check each result against the values above before moving on.
 
-### 3. Save your first working version
+### 3. Record your first implementation
 
-Inspect what will be committed, then save and publish your own code:
+Review the file changes before committing:
 
 ```powershell
 git status
@@ -56,22 +55,40 @@ git commit -m "Calculate revenue and contribution margin"
 git push
 ```
 
-A commit is a named snapshot of your work. The commit message says what changed. After `git push`, open this repository on GitHub and confirm the file and commit appear.
+A commit is a named snapshot of your work. Use a short message that describes the change. After pushing, confirm that the file and commit appear on GitHub.
 
-### 4. Build the project in small milestones
+### 4. Add CSV input
 
-Do one milestone at a time. Run your program, check the result, then commit that change.
+Create a small `products.csv` using fictional data. Include a header row and several products. Update the program to read the rows and calculate the metrics for each product.
 
-1. Add a fictional `products.csv` with a header and a few product rows.
-2. Read the CSV in Python and display its rows.
-3. Calculate revenue, variable costs, and contribution margin for every row.
-4. Put related calculations into clearly named functions.
-5. Validate missing, non-numeric, zero, and negative values. Show useful error messages.
-6. Calculate operating profit when the required fixed-cost input is defined and explained.
-7. Add automated tests for normal and invalid inputs.
-8. Update this README with the real run command, a small fictional example, and the features that now work.
+### 5. Structure and validate the calculations
 
-For each milestone, use `git status`, `git add <files>`, `git diff --staged`, `git commit -m "Describe the change"`, and `git push`. Never commit until you have reviewed the staged changes.
+As the program grows:
+
+1. Put repeated calculations into clearly named functions.
+2. Check for missing columns, blank values, non-numeric values, and invalid quantities or prices.
+3. Display understandable error messages instead of an unexplained traceback.
+4. Define the fixed-cost input before calculating operating profit.
+
+### 6. Add automated tests
+
+Test normal calculations and invalid inputs. Include cases such as zero units, empty fields, malformed numbers, and missing columns. Run the tests and fix failures before committing.
+
+### 7. Keep this README accurate
+
+When functionality is implemented and checked, update the status, setup instructions, usage command, example input and output, test command, and known limitations. Describe only behavior that exists in the code and that you have verified.
+
+For each milestone, review and publish your own changes:
+
+```powershell
+git status
+git add analyzer.py products.csv test_analyzer.py README.md
+git diff --staged
+git commit -m "Describe the verified change"
+git push
+```
+
+Only stage files that actually changed. Review the staged diff before committing.
 
 ## Example calculation
 
@@ -83,19 +100,19 @@ For 900 units sold at €95 each, with variable costs of €61 per unit:
 | Variable costs | 900 × €61 | €54,900 |
 | Contribution margin | €85,500 − €54,900 | €30,600 |
 
-These figures are an example for learning, not real company data.
+These figures are illustrative and do not represent real company data.
 
-## What will be public
+## Public project contents
 
-This repository is public. Anyone can view and download its tracked files and see its commit history. The finished project can include your Python source code, fictional sample CSV, tests, and this README with setup, usage, example output, and known limitations. Your GitHub profile can then link recruiters to the work.
+This repository is public. Its files and commit history can be viewed and downloaded by anyone. The intended portfolio deliverables are the source code you implement, fictional sample data, automated tests, and accurate documentation with usage examples and limitations.
 
-Do not publish passwords, access tokens, private notes, personal data, real customer or employer data, or files you do not have permission to share. Check `git status` and `git diff --staged` before every commit. Do not claim features work until you have implemented and checked them.
+Do not commit passwords, access tokens, private notes, personal data, real customer or employer data, or files you do not have permission to publish. Review `git status` and `git diff --staged` before each commit. Keep claims in this README aligned with tested features.
 
 ## Progress
 
-- [x] Public repository and initial README created
-- [ ] Clone the repository and add your starter `analyzer.py`
-- [ ] Implement and check the first calculation
-- [ ] Read a fictional CSV and calculate metrics
-- [ ] Add validation and automated tests
-- [ ] Document verified usage and final project limitations
+- [x] Public repository and project specification
+- [ ] Create a local clone and implement the first calculation
+- [ ] Read fictional product data from CSV
+- [ ] Add reusable calculations and input validation
+- [ ] Add and run automated tests
+- [ ] Document verified usage and limitations
